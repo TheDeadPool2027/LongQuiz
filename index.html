@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Christmas Quiz</title>
+<meta name="description" content="Results, records and form guide for the family Christmas quiz.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<style>
+:root {
+  --ink: #0f121a;
+  --surface: #161a24;
+  --surface-2: #1d2230;
+  --line: #2c3344;
+  --text: #efe6d2;
+  --text-2: #b4ab98;
+  --text-3: #8a8373;
+  --gold: #c9a227;
+  --gold-soft: #e2c770;
+  --brick: #7a2a1e;
+  --brick-dark: #5a1d14;
+  --amber: #ffb547;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --num: "Oswald", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--ink); color: var(--text);
+  font-family: var(--body); font-size: 16px; line-height: 1.55;
+  background-image: radial-gradient(ellipse at 50% -10%, #23293a 0%, var(--ink) 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- Masthead ---------- */
+.masthead { position: relative; border-bottom: 3px solid var(--gold); }
+.brick {
+  position: absolute; inset: 0; z-index: 0;
+  background-color: var(--brick);
+  background-image:
+    linear-gradient(var(--brick-dark) 2px, transparent 2px),
+    linear-gradient(90deg, var(--brick-dark) 2px, transparent 2px),
+    linear-gradient(90deg, var(--brick-dark) 2px, transparent 2px);
+  background-size: 64px 28px, 64px 56px, 64px 56px;
+  background-position: 0 0, 0 0, 32px 28px;
+}
+.brick::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,18,26,.35), rgba(15,18,26,.85)); }
+.masthead-inner {
+  position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
+  padding: 40px 24px 28px; display: flex; gap: 28px; align-items: center;
+}
+.crest { width: 104px; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.title-block { flex: 1; }
+.kicker { margin: 0; font-family: var(--display); font-style: italic; font-size: 20px; color: var(--gold-soft); letter-spacing: .02em; }
+h1 { margin: 2px 0 4px; font-family: var(--display); font-weight: 700; font-size: clamp(36px, 5.5vw, 64px); line-height: 1; letter-spacing: .01em; }
+.motto { margin: 0; color: var(--text-2); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.motto em { text-transform: none; letter-spacing: .02em; font-family: var(--display); font-size: 18px; color: var(--text); }
+.status { font-size: 13px; color: var(--text-2); text-align: right; max-width: 220px; }
+.status b { color: var(--gold-soft); font-weight: 600; }
+
+.tabs {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 2px; justify-content: center;
+  flex-wrap: wrap; background: rgba(15,18,26,.94); backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(201,162,39,.35); padding: 6px 12px;
+}
+.masthead .tabs { position: relative; }
+.tabs a { color: var(--text-2); text-decoration: none; font-family: var(--display); font-size: 17px; font-weight: 500; padding: 6px 12px; border-radius: 4px; }
+.tabs a:hover { color: var(--text); background: var(--surface-2); }
+
+/* ---------- Sections ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 40px; }
+.section { padding: 44px 0 12px; border-bottom: 1px solid var(--line); }
+.section-title { font-family: var(--display); font-weight: 700; font-size: 38px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 14px; }
+.section-title span { color: var(--gold); font-size: 24px; font-style: italic; }
+h3 { font-family: var(--display); font-size: 24px; margin: 28px 0 4px; }
+.lede { color: var(--text-2); max-width: 760px; margin: 0 0 20px; }
+.small { color: var(--text-2); font-size: 14px; margin: 0 0 10px; }
+
+/* ---------- KPIs ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brick); border-radius: 6px; padding: 16px 18px; }
+.kpi .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.kpi .value { font-family: var(--num); font-size: 38px; line-height: 1.1; color: var(--amber); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.kpi .value small { font-size: 18px; color: var(--text-2); }
+.kpi .sub { font-size: 14px; color: var(--text-2); }
+
+
+/* ---------- The Panel (contestant desks) ---------- */
+.panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 14px; }
+.desk {
+  position: relative; background: linear-gradient(180deg, #1f2536 0%, #141824 100%);
+  border: 1px solid var(--line); border-radius: 8px 8px 4px 4px; padding: 16px 14px 0; overflow: hidden;
+}
+.desk.top { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(201,162,39,.15); }
+.desk .rank { position: absolute; top: 10px; left: 12px; font-family: var(--display); font-style: italic; font-size: 18px; color: var(--gold-soft); }
+.desk .swatch { position: absolute; top: 14px; right: 14px; width: 10px; height: 10px; border-radius: 50%; }
+.scoreboard {
+  margin: 14px auto 10px; width: fit-content; min-width: 110px; text-align: center;
+  font-family: var(--num); font-size: 46px; line-height: 1; padding: 8px 14px 6px;
+  background: #0b0d12; border: 1px solid #2b2414; border-radius: 4px;
+  color: var(--amber); text-shadow: 0 0 10px rgba(255,181,71,.55); font-variant-numeric: tabular-nums;
+}
+.desk .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); padding: 0 2px 10px; }
+.desk .meta b { color: var(--text); font-weight: 600; }
+.nameplate {
+  margin: 0 -14px; padding: 10px 8px; text-align: center; font-family: var(--display); font-weight: 700;
+  font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: #1a1408;
+  background: linear-gradient(180deg, #e9cf7a 0%, #c9a227 100%); border-top: 1px solid #f3e1a6;
+}
+.panel .desk:nth-child(n+5) { transform: translateX(calc(50% + 7px)); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.table-wrap.archive { max-height: 640px; overflow-y: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.data th { position: sticky; top: 0; background: #241b1a; color: var(--gold-soft); font-family: var(--display); font-weight: 700; font-size: 15px; cursor: pointer; user-select: none; border-bottom: 2px solid var(--brick); }
+table.data th.nosort { cursor: default; }
+table.data th[aria-sort="descending"]::after { content: " \25BE"; }
+table.data th[aria-sort="ascending"]::after { content: " \25B4"; }
+table.data td.name, table.data th.name { text-align: left; }
+table.data td.name { font-weight: 600; }
+table.data tbody tr:hover td { background: rgba(255,255,255,.035); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.pos { color: #8fd19e; } .neg { color: #f08a7e; }
+td.medal-1 { background: rgba(201,162,39,.22); color: #f3dc8f; font-weight: 600; }
+td.medal-2 { background: rgba(192,192,192,.14); }
+td.medal-3 { background: rgba(205,127,50,.16); }
+
+/* form pips */
+.pip { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; margin: 0 2px;
+  font-family: var(--num); font-size: 13px; background: #2a3040; color: var(--text-2); }
+.pip.p1 { background: #c9a227; color: #1a1408; }
+.pip.p2 { background: #b9bec7; color: #15181f; }
+.pip.p3 { background: #b8743a; color: #1a1006; }
+.pip.miss { background: transparent; border: 1px dashed #4a5163; color: var(--text-3); }
+.pip-key { font-size: 13px; color: var(--text-2); margin-top: 10px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pip-key .pip { width: 20px; height: 20px; font-size: 11px; margin-left: 10px; }
+.trend-up { color: #8fd19e; } .trend-down { color: #f08a7e; }
+
+/* matrices */
+table.matrix td { min-width: 64px; }
+table.matrix td.self { background: repeating-linear-gradient(45deg, #1d2230 0 6px, #191d29 6px 12px); color: var(--text-3); }
+table.topics td.name { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+table.topics th.name { left: 0; z-index: 2; }
+
+/* specialists */
+.specialists { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.spec { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid; border-radius: 6px; padding: 14px 16px; }
+.spec h4 { margin: 0 0 6px; font-family: var(--display); font-size: 22px; }
+.spec p { margin: 2px 0; font-size: 14px; color: var(--text-2); }
+.spec p b { color: var(--text); font-weight: 600; }
+
+/* records */
+.records { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.record { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; position: relative; }
+.record::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; background: var(--gold); border-radius: 2px; }
+.record .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.record .value { font-family: var(--display); font-weight: 700; font-size: 26px; margin: 4px 0; }
+.record .detail { font-size: 14px; color: var(--text-2); }
+
+/* charts */
+.chart-box { position: relative; height: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.chart-box.tall { height: 440px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 6px 0 12px; }
+.seg button { background: var(--surface); color: var(--text-2); border: 0; padding: 8px 14px; font: 15px var(--body); cursor: pointer; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--brick); color: var(--text); }
+
+/* archive */
+.filters { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
+.filters select, .filters input { margin-left: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: 14px var(--body); }
+td.winner { background: rgba(201,162,39,.2); color: #f3dc8f; font-weight: 600; }
+td.missed { color: var(--text-3); }
+tr.todo td { color: var(--text-3); }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); }
+.badge.Easy { color: #e2c770; border-color: #6b5a22; } .badge.Medium { color: #e69a5b; border-color: #6e3f1c; } .badge.Difficult { color: #ec8b7e; border-color: #6a2a22; }
+
+footer { max-width: 1200px; margin: 0 auto; padding: 24px; color: var(--text-3); font-size: 13px; text-align: center; }
+
+@media (max-width: 900px) {
+  .panel { grid-template-columns: repeat(2, 1fr); }
+  .panel .desk:nth-child(n+5) { transform: none; }
+  .two-col { grid-template-columns: 1fr; }
+  .masthead-inner { flex-wrap: wrap; }
+  .status { text-align: left; max-width: none; }
+}
+@media (forced-colors: active) { .pip, .desk, .kpi { border: 1px solid CanvasText; } }
+
+.latest { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 6px; padding: 14px 18px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+.latest .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.latest .what { font-family: var(--display); font-size: 24px; font-weight: 700; }
+.latest .who { color: var(--text-2); }
+.latest .who b { color: #f3dc8f; }
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M2 2h36v20c0 13-9 21-18 24C11 43 2 35 2 22z' fill='%237a2a1e' stroke='%23c9a227' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brick"></div>
+  <div class="masthead-inner">
+    <svg class="crest" viewBox="0 0 120 144" aria-hidden="true">
+      <defs>
+        <pattern id="bricks" width="20" height="10" patternUnits="userSpaceOnUse">
+          <rect width="20" height="10" fill="#7a2a1e"/>
+          <path d="M0 0.5H20M0 5.5H20M10 0.5V5.5M0 5.5V10M20 5.5V10" stroke="#5a1d14" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <path d="M6 6h108v58c0 40-28 66-54 74C34 130 6 104 6 64z" fill="url(#bricks)" stroke="#c9a227" stroke-width="4"/>
+      <path d="M6 52h108" stroke="#c9a227" stroke-width="3"/>
+      <rect x="6" y="6" width="108" height="46" fill="#161a24"/>
+      <g fill="#c9a227">
+        <path d="M60 14l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z"/>
+        <circle cx="28" cy="30" r="3"/><circle cx="92" cy="30" r="3"/>
+      </g>
+      <g transform="translate(60 92)">
+        <path d="M-26 -14h22c3 0 4 2 4 4v26c0-2-1-4-4-4h-22z" fill="#efe6d2" stroke="#c9a227" stroke-width="2"/>
+        <path d="M26 -14H4c-3 0-4 2-4 4v26c0-2 1-4 4-4h22z" fill="#efe6d2" stroke="#c9a227" stroke-width="2"/>
+        <path d="M-20 -6h12M-20 0h12M-20 6h10M8 -6h12M8 0h12M8 6h10" stroke="#7a2a1e" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(60 128)" fill="#2f6b3a">
+        <path d="M-14 0c4-6 10-6 14 0-4-2-10-2-14 0zM14 0c-4-6-10-6-14 0 4-2 10-2 14 0z"/>
+        <circle cx="-2" cy="-1" r="2.4" fill="#b3261e"/><circle cx="2" cy="-1" r="2.4" fill="#b3261e"/>
+      </g>
+    </svg>
+    <div class="title-block">
+      <p class="kicker">Your starter for ten</p>
+      <h1>The Long Christmas Quiz</h1>
+      <p class="motto"><em>Quaerere et Gaudere</em> &middot; Founded Christmas 2022</p>
+    </div>
+    <div class="status" id="dataStatus">Loading results&hellip;</div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#panel">The Panel</a>
+    <a href="#league">League Table</a>
+    <a href="#form">Form Guide</a>
+    <a href="#trends">Trends</a>
+    <a href="#h2h">Head to Head</a>
+    <a href="#subjects">Specialist Subjects</a>
+    <a href="#records">Records</a>
+    <a href="#archive">Archive</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="overview" class="section">
+  <h2 class="section-title"><span>I.</span> The State of Play</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="latest" id="latest"></div>
+</section>
+
+<section id="panel" class="section">
+  <h2 class="section-title"><span>II.</span> The Panel</h2>
+  <p class="lede">Ranked by average percentage, so missing a night doesn't count against anyone. Total points are on the scoreboard.</p>
+  <div class="panel" id="panelDesks"></div>
+</section>
+
+<section id="league" class="section">
+  <h2 class="section-title"><span>III.</span> League Table</h2>
+  <p class="lede">Click any column heading to sort. "vs group" is how far above or below the average of everyone present a quizzer scores, quiz by quiz.</p>
+  <div class="table-wrap"><table class="data" id="leagueTable"></table></div>
+</section>
+
+<section id="form" class="section">
+  <h2 class="section-title"><span>IV.</span> Form Guide</h2>
+  <p class="lede" id="formLede"></p>
+  <div class="table-wrap"><table class="data form" id="formTable"></table></div>
+  <div class="pip-key"><span class="pip p1">1</span> Won (or shared) <span class="pip p2">2</span> Second <span class="pip p3">3</span> Third <span class="pip">5</span> Other finish <span class="pip miss">&ndash;</span> Missed</div>
+</section>
+
+<section id="trends" class="section">
+  <h2 class="section-title"><span>V.</span> Trends</h2>
+  <div class="seg" role="tablist" id="trendSeg">
+    <button data-m="runavg" class="on" role="tab">Running average</button>
+    <button data-m="rolling" role="tab">Rolling form vs group</button>
+    <button data-m="cum" role="tab">Cumulative points</button>
+  </div>
+  <p class="lede" id="trendLede"></p>
+  <div class="chart-box tall"><canvas id="trendChart" aria-label="Trend chart"></canvas></div>
+  <div class="two-col">
+    <div>
+      <h3>By difficulty</h3>
+      <p class="small">Average percentage at each difficulty.</p>
+      <div class="chart-box"><canvas id="diffChart" aria-label="Average by difficulty"></canvas></div>
+    </div>
+    <div>
+      <h3>Wins</h3>
+      <p class="small">Quizzes topped, outright and shared.</p>
+      <div class="chart-box"><canvas id="winsChart" aria-label="Wins per quizzer"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="h2h" class="section">
+  <h2 class="section-title"><span>VI.</span> Head to Head</h2>
+  <p class="lede">How often the row quizzer beat the column quizzer, counting only quizzes they both sat. A draw counts as half.</p>
+  <div class="table-wrap"><table class="data matrix" id="h2hTable"></table></div>
+</section>
+
+<section id="subjects" class="section">
+  <h2 class="section-title"><span>VII.</span> Specialist Subjects</h2>
+  <p class="lede">Each quizzer's strongest and weakest topics, measured against the group average on the same quizzes.</p>
+  <div class="specialists" id="specialists"></div>
+  <h3>Every topic</h3>
+  <p class="small">Points above or below the group average. Topics sorted from easiest to hardest for the group.</p>
+  <div class="table-wrap"><table class="data matrix topics" id="topicTable"></table></div>
+</section>
+
+<section id="records" class="section">
+  <h2 class="section-title"><span>VIII.</span> Records &amp; Honours</h2>
+  <div class="records" id="recordsGrid"></div>
+</section>
+
+<section id="archive" class="section">
+  <h2 class="section-title"><span>IX.</span> The Archive</h2>
+  <div class="filters">
+    <label>Difficulty <select id="fDiff"><option value="">All</option><option>Easy</option><option>Medium</option><option>Difficult</option></select></label>
+    <label>Search <input id="fText" type="search" placeholder="Topic or winner"></label>
+    <span class="small" id="archiveCount"></span>
+  </div>
+  <div class="table-wrap archive"><table class="data" id="archiveTable"></table></div>
+</section>
+
+</main>
+
+<footer>
+  <p id="footNote"></p>
+  <p>Data from the "Long Christmas Quiz" Google Sheet. Built for the family, with apologies to Bamber Gascoigne.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* ===== SETTINGS =====
+   LIVE_CSV_URL: the "Publish to web" CSV link for the Results tab of the
+   "Long Christmas Quiz" sheet (File > Share > Publish to web > Results > CSV).
+   When set, the page reads the sheet live every time it opens.
+   Leave it empty to use the saved snapshot at the bottom of this file. */
+window.QUIZ_CONFIG = {
+  LIVE_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSshIcBujX3A3zNS7ubbnAnfagYznr2q6cvcVPjl4ZhLDD4Dy_zJSvQzlassuU5VW6FGSIUBUqE94Ml/pub?gid=0&single=true&output=csv",
+  FORM_WINDOW: 10,
+  PLAYERS: ["Mike", "Jen", "Hannah", "Sophie", "Charlotte", "Tom", "Matt"],
+  COLOURS: { Mike: "#338ced", Jen: "#e76624", Hannah: "#00a888", Sophie: "#d28e05", Charlotte: "#e24d8b", Tom: "#0aac23", Matt: "#9887ef" }
+};
+</script>
+<script>
+/* Saved snapshot of results, used when LIVE_CSV_URL is empty or unreachable. */
+window.QUIZ_SNAPSHOT = {"asOf":"2026-12-12","quizzes":[{"n":1,"d":"Easy","c":"Art and Architecture","q":20,"note":"","s":[15,13,8,5,6,6,12]},{"n":2,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[13,16,13,12,12,11,11]},{"n":3,"d":"Easy","c":"Astronomy and Science","q":20,"note":"","s":[10,12,8,2,7,10,8]},{"n":4,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[15,17,14,10,13,13,18]},{"n":5,"d":"Easy","c":"Fashion","q":20,"note":"","s":[16,17,13,12,9,10,11]},{"n":6,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,14,11,9,8,12,17]},{"n":7,"d":"Easy","c":"Food and Drink","q":20,"note":"","s":[16,17,15,15,13,16,15]},{"n":8,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[17,18,11,6,7,12,8]},{"n":9,"d":"Easy","c":"Geography","q":20,"note":"","s":[18,13,12,13,7,11,16]},{"n":10,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,13,12,6,9,null,9]},{"n":11,"d":"Easy","c":"History","q":20,"note":"","s":[18,13,11,6,7,null,15]},{"n":12,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[10,13,11,6,8,null,9]},{"n":13,"d":"Easy","c":"TV Comedies","q":20,"note":"","s":[15,15,13,10,7,null,15]},{"n":14,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[14,13,8,6,10,null,11]},{"n":15,"d":"Easy","c":"Movies","q":20,"note":"","s":[11,12,12,9,5,null,11]},{"n":16,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,14,13,10,6,null,14]},{"n":17,"d":"Easy","c":"James Bond","q":20,"note":"","s":[10,8,4,4,3,10,8]},{"n":18,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[14,15,9,5,0,null,9]},{"n":19,"d":"Easy","c":"Religion","q":20,"note":"","s":[12,14,null,5,10,10,null]},{"n":20,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[12,14,null,8,9,12,null]},{"n":21,"d":"Easy","c":"Transport","q":20,"note":"","s":[16,16,null,11,7,13,null]},{"n":22,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[15,7,null,9,6,10,null]},{"n":23,"d":"Easy","c":"Pop music","q":20,"note":"","s":[12,10,12,15,12,13,14]},{"n":24,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[13,11,8,7,11,14,13]},{"n":25,"d":"Easy","c":"US Politics","q":20,"note":"","s":[9,8,3,2,6,7,10]},{"n":26,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[12,9,7,8,7,9,8]},{"n":27,"d":"Easy","c":"Initials and Acronyms","q":20,"note":"","s":[15,13,11,6,3,10,12]},{"n":28,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[13,12,5,7,2,7,9]},{"n":29,"d":"Easy","c":"Natural World","q":20,"note":"","s":[13,15,13,11,10,14,13]},{"n":30,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,13,9,7,9,13,10]},{"n":31,"d":"Easy","c":"Dogs","q":20,"note":"","s":[9,12,7,5,7,8,7]},{"n":32,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[13,12,12,8,9,9,12]},{"n":33,"d":"Easy","c":"Connections","q":20,"note":"","s":[11,7,4,1,2,6,6]},{"n":34,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[9,10,12,9,6,11,14]},{"n":35,"d":"Easy","c":"Brothers and Sisters","q":20,"note":"","s":[9,9,5,3,5,8,5]},{"n":36,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[12,9,9,6,3,9,10]},{"n":37,"d":"Easy","c":"Written word","q":20,"note":"","s":[6,7,5,5,6,8,7]},{"n":38,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[9,13,6,6,6,7,7]},{"n":39,"d":"Easy","c":"Children's TV","q":20,"note":"","s":[5,11,7,5,6,9,3]},{"n":40,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,10,8,5,7,8,11]},{"n":41,"d":"Easy","c":"Days of the week","q":20,"note":"","s":[15,14,11,9,6,8,7]},{"n":42,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[10,8,7,6,5,7,6]},{"n":43,"d":"Easy","c":"Occupations","q":20,"note":"","s":[15,17,9,7,7,7,11]},{"n":44,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,14,9,8,8,null,8]},{"n":45,"d":"Easy","c":"Real names","q":20,"note":"","s":[6,4,4,3,5,null,4]},{"n":46,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,10,9,8,8,9,11]},{"n":47,"d":"Easy","c":"Reality TV","q":20,"note":"","s":[12,10,7,12,14,13,11]},{"n":48,"d":"Easy","c":"Pot luck","q":20,"note":"Marked with * in the original sheet","s":[9,10,7,5,4,8,9]},{"n":49,"d":"Easy","c":"TV game shows","q":20,"note":"","s":[14,10,7,7,6,12,11]},{"n":50,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[7,12,10,7,9,11,6]},{"n":51,"d":"Easy","c":"Sport","q":20,"note":"","s":[18,9,9,5,3,10,14]},{"n":52,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[9,7,10,4,5,10,9]},{"n":53,"d":"Easy","c":"Britain","q":20,"note":"","s":[15,15,10,14,10,10,10]},{"n":54,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[10,10,7,5,5,10,8]},{"n":55,"d":"Easy","c":"London","q":20,"note":"","s":[14,13,14,8,10,11,13]},{"n":56,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[11,10,7,6,3,7,5]},{"n":57,"d":"Easy","c":"Royalty","q":20,"note":"","s":[15,15,10,10,12,10,11]},{"n":58,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[13,12,8,6,7,7,11]},{"n":59,"d":"Easy","c":"80s pop","q":20,"note":"","s":[11,5,6,0,0,0,3]},{"n":60,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[12,12,null,null,null,null,null]},{"n":61,"d":"Easy","c":"Pop music 2000 and beyond","q":20,"note":"","s":[7,7,null,null,null,null,null]},{"n":62,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[5,8,null,null,null,null,null]},{"n":63,"d":"Easy","c":"Europe","q":20,"note":"","s":[16,13,10,14,11,11,11]},{"n":64,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[14,14,8,10,5,12,14]},{"n":65,"d":"Easy","c":"Doctors","q":20,"note":"","s":[8,8,4,4,6,7,9]},{"n":66,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[1,8,6,5,6,10,7]},{"n":67,"d":"Easy","c":"Money","q":20,"note":"","s":[13,12,3,6,4,5,7]},{"n":68,"d":"Easy","c":"Pot luck","q":20,"note":"","s":[16,15,16,6,11,17,16]},{"n":69,"d":"Medium","c":"Art and Architecture","q":20,"note":"","s":[6,7,5,3,6,3,5]},{"n":70,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[7,7,3,3,2,4,5]},{"n":71,"d":"Medium","c":"Astronomy and Science","q":20,"note":"","s":[6,6,1,0,2,5,4]},{"n":72,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[6,3,7,1,6,7,7]},{"n":73,"d":"Medium","c":"Food and Drink","q":20,"note":"","s":[9,12,11,9,11,11,13]},{"n":74,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[4,5,3,2,3,3,3]},{"n":75,"d":"Medium","c":"Geography","q":20,"note":"","s":[7,7,5,2,2,7,9]},{"n":76,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[5,3,4,2,0,4,4]},{"n":77,"d":"Medium","c":"TV Comedies","q":20,"note":"","s":[6,5,4,5,4,5,3]},{"n":78,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[6,6,3,4,3,6,5]},{"n":79,"d":"Medium","c":"Connections Part 1","q":20,"note":"","s":[9,9,5,5,4,7,7]},{"n":80,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[7,4,3,3,5,null,6]},{"n":81,"d":"Medium","c":"Connections Part 2","q":20,"note":"","s":[4,11,8,7,6,6,5]},{"n":82,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[7,8,7,2,6,6,4]},{"n":83,"d":"Medium","c":"Brothers and Sisters","q":20,"note":"","s":[3,4,2,3,1,5,3]},{"n":84,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[7,8,2,3,5,5,5]},{"n":85,"d":"Medium","c":"Movies","q":20,"note":"","s":[3,6,2,5,4,10,3]},{"n":86,"d":"Medium","c":"Pot luck","q":20,"note":"","s":[5,4,2,3,4,2,2]}]};
+</script>
+<script>
+(() => {
+  const CFG = window.QUIZ_CONFIG;
+  const P = CFG.PLAYERS;
+  const COL = CFG.COLOURS;
+  const $ = (id) => document.getElementById(id);
+  const fmt1 = (v) => (v == null || isNaN(v) ? "–" : v.toFixed(1));
+  const pct = (v) => (v == null || isNaN(v) ? "–" : (v * 100).toFixed(1) + "%");
+  const signed = (v) => { if (v == null || isNaN(v)) return "–"; const r = Math.round(v * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(1); };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN);
+  const topicOf = (c) => c.replace(/\s+Part\s+\d+$/i, "").trim();
+  const nameCell = (p) => `<td class="name"><span class="dot" style="background:${COL[p]}"></span>${esc(p)}</td>`;
+
+  /* ---------------- Data loading ---------------- */
+  function fromCsv(text) {
+    const rows = Papa.parse(text, { header: true, skipEmptyLines: true }).data;
+    const num = (v) => (v === undefined || v === null || String(v).trim() === "" ? null : Number(v));
+    return rows.filter((r) => r["#"]).map((r) => {
+      const s = P.map((p) => num(r[p]));
+      const played = String(r["Played"]).trim() === "Yes";
+      return { n: Number(r["#"]), d: r["Difficulty"], c: r["Category"],
+        q: num(r["Out of"]) || 20, note: r["Notes"] || "", s: played ? s : null };
+    });
+  }
+  async function load() {
+    if (CFG.LIVE_CSV_URL) {
+      try {
+        const res = await fetch(CFG.LIVE_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        const q = fromCsv(await res.text());
+        if (q.length) return { quizzes: q, source: "live" };
+      } catch (e) { console.warn("Live sheet unavailable, using snapshot", e); }
+    }
+    return { quizzes: window.QUIZ_SNAPSHOT.quizzes, source: "snapshot", asOf: window.QUIZ_SNAPSHOT.asOf };
+  }
+
+  /* ---------------- Analysis ---------------- */
+  function analyse(all) {
+    const played = all.filter((q) => q.s && q.s.some((v) => v != null));
+    played.forEach((q) => {
+      const present = q.s.map((v, i) => (v != null ? i : -1)).filter((i) => i >= 0);
+      const vals = present.map((i) => q.s[i]);
+      q.present = present.length;
+      q.top = Math.max(...vals);
+      q.groupAvg = avg(vals);
+      q.winners = present.filter((i) => q.s[i] === q.top).map((i) => P[i]);
+      // finishing position: 1 + number of people strictly ahead (ties share)
+      q.pos = q.s.map((v) => (v == null ? null : 1 + vals.filter((x) => x > v).length));
+      const sorted = [...vals].sort((a, b) => b - a);
+      q.margin = sorted.length > 1 ? sorted[0] - sorted[1] : null;
+      q.spread = Math.max(...vals) - Math.min(...vals);
+    });
+
+    const stats = P.map((p, i) => {
+      const mine = played.filter((q) => q.s[i] != null);
+      const scores = mine.map((q) => q.s[i]);
+      const total = scores.reduce((a, b) => a + b, 0);
+      const outOf = mine.reduce((a, q) => a + (q.q || 20), 0);
+      const diffs = mine.map((q) => q.s[i] - q.groupAvg);
+      const wins = mine.filter((q) => q.winners.includes(p));
+      const byDiff = {};
+      ["Easy", "Medium", "Difficult"].forEach((d) => {
+        const m = mine.filter((q) => q.d === d);
+        byDiff[d] = m.length ? m.reduce((a, q) => a + q.s[i], 0) / m.reduce((a, q) => a + (q.q || 20), 0) : null;
+      });
+      const W = CFG.FORM_WINDOW;
+      const recent = mine.slice(-W);
+      const prev = mine.slice(-2 * W, -W);
+      const recentVs = avg(recent.map((q) => q.s[i] - q.groupAvg));
+      const prevVs = avg(prev.map((q) => q.s[i] - q.groupAvg));
+      // streaks
+      let bestWinStreak = 0, run = 0, attendStreak = 0, curAttend = 0;
+      played.forEach((q) => {
+        if (q.s[i] != null && q.winners.includes(p)) { run++; bestWinStreak = Math.max(bestWinStreak, run); } else if (q.s[i] != null) run = 0;
+        if (q.s[i] != null) { curAttend++; attendStreak = Math.max(attendStreak, curAttend); } else curAttend = 0;
+      });
+      return {
+        p, i, played: mine.length, missed: played.length - mine.length, total, outOf,
+        avg: total / (mine.length || 1), avgPct: outOf ? total / outOf : 0,
+        vsGroup: avg(diffs), wins: wins.length, outright: wins.filter((q) => q.winners.length === 1).length,
+        podiums: mine.filter((q) => q.pos[i] <= 3).length,
+        avgPos: avg(mine.map((q) => q.pos[i])),
+        best: Math.max(...scores), worst: Math.min(...scores),
+        byDiff, recent, recentAvg: avg(recent.map((q) => q.s[i])), recentVs, formDelta: recentVs - prevVs,
+        bestWinStreak, attendStreak, mine,
+      };
+    });
+    const ranked = [...stats].sort((a, b) => b.avgPct - a.avgPct);
+    ranked.forEach((s, k) => (s.rank = k + 1));
+    return { all, played, stats, ranked };
+  }
+
+  /* ---------------- Rendering helpers ---------------- */
+  function sortableTable(el, cols, rows, defaultKey, defaultDir = "desc") {
+    let key = defaultKey, dir = defaultDir;
+    const draw = () => {
+      const sorted = [...rows].sort((a, b) => {
+        const c = cols.find((c) => c.key === key);
+        const va = c.sort ? c.sort(a) : a[key], vb = c.sort ? c.sort(b) : b[key];
+        if (typeof va === "string") return dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+        return dir === "asc" ? va - vb : vb - va;
+      });
+      el.innerHTML = `<thead><tr>${cols.map((c) => `<th data-k="${c.key}" class="${c.cls || ""}" ${c.key === key ? `aria-sort="${dir === "asc" ? "ascending" : "descending"}"` : ""} title="${esc(c.title || "")}">${c.label}</th>`).join("")}</tr></thead>
+        <tbody>${sorted.map((r) => `<tr>${cols.map((c) => c.cell(r)).join("")}</tr>`).join("")}</tbody>`;
+      el.querySelectorAll("th").forEach((th) => th.addEventListener("click", () => {
+        const k = th.dataset.k;
+        if (k === key) dir = dir === "asc" ? "desc" : "asc"; else { key = k; dir = cols.find((c) => c.key === k).asc ? "asc" : "desc"; }
+        draw();
+      }));
+    };
+    draw();
+  }
+
+  Chart.defaults.color = "#b4ab98";
+  Chart.defaults.font.family = '"Source Serif 4", Georgia, serif';
+  Chart.defaults.font.size = 13;
+  Chart.defaults.borderColor = "#2c3344";
+  Chart.defaults.plugins.tooltip.backgroundColor = "#0b0d12";
+  Chart.defaults.plugins.tooltip.borderColor = "#c9a227";
+  Chart.defaults.plugins.tooltip.borderWidth = 1;
+  Chart.defaults.plugins.tooltip.titleFont = { family: '"Cormorant Garamond", serif', size: 16, weight: "700" };
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.pointStyle = "circle";
+  Chart.defaults.plugins.legend.labels.boxWidth = 8;
+  Chart.defaults.plugins.legend.labels.boxHeight = 8;
+
+  /* ---------------- Sections ---------------- */
+  function renderOverview(A) {
+    const { played, all, stats, ranked } = A;
+    const questions = played.reduce((a, q) => a + (q.q || 20) * q.present, 0);
+    const points = stats.reduce((a, s) => a + s.total, 0);
+    const mostWins = [...stats].sort((a, b) => b.wins - a.wins)[0];
+    const leader = ranked[0];
+    const hot = [...stats].sort((a, b) => b.recentVs - a.recentVs)[0];
+    const fullHouse = played.filter((q) => q.present === P.length).length;
+    const k = [
+      { label: "Quizzes played", value: `${played.length}`, sub: "and counting" },
+      { label: "Questions faced", value: questions.toLocaleString("en-GB"), sub: `${points.toLocaleString("en-GB")} answered correctly (${pct(points / questions)})` },
+      { label: "Leader", value: esc(leader.p), sub: `${pct(leader.avgPct)} average` },
+      { label: "Most wins", value: esc(mostWins.p), sub: `${mostWins.wins} quizzes topped` },
+      { label: "In form", value: esc(hot.p), sub: `${signed(hot.recentVs)} vs group, last ${CFG.FORM_WINDOW}` },
+      { label: "Full house", value: `${fullHouse}`, sub: `quizzes with all ${P.length} present` },
+    ];
+    $("kpis").innerHTML = k.map((x) => `<div class="kpi"><div class="label">${x.label}</div><div class="value">${x.value}</div><div class="sub">${x.sub}</div></div>`).join("");
+
+    const lq = played[played.length - 1];
+    $("latest").innerHTML = `<span class="label">Latest quiz</span><span class="what">#${lq.n} ${esc(lq.c)}</span><span class="badge ${lq.d}">${lq.d}</span><span class="who">Won by <b>${esc(lq.winners.join(" & "))}</b> with ${lq.top}/${lq.q || 20} · group average ${fmt1(lq.groupAvg)}</span>`;
+  }
+
+  function renderPanel(A) {
+    $("panelDesks").innerHTML = A.ranked.map((s) => `
+      <div class="desk ${s.rank === 1 ? "top" : ""}">
+        <span class="rank">${["1st", "2nd", "3rd"][s.rank - 1] || s.rank + "th"}</span>
+        <span class="swatch" style="background:${COL[s.p]}"></span>
+        <div class="scoreboard" title="Total points">${s.total}</div>
+        <div class="meta"><span>Avg <b>${pct(s.avgPct)}</b></span><span>Wins <b>${s.wins}</b></span><span>Missed <b>${s.missed}</b></span></div>
+        <div class="nameplate">${esc(s.p)}</div>
+      </div>`).join("");
+  }
+
+  function renderLeague(A) {
+    const medal = (s, key) => {
+      const order = [...A.stats].sort((a, b) => b[key] - a[key]);
+      const r = order.indexOf(s);
+      return r < 3 ? `medal-${r + 1}` : "";
+    };
+    const cols = [
+      { key: "rank", label: "Pos", asc: true, cell: (s) => `<td>${s.rank}</td>` },
+      { key: "p", label: "Quizzer", cls: "name", asc: true, cell: (s) => nameCell(s.p) },
+      { key: "played", label: "Played", cell: (s) => `<td>${s.played}</td>` },
+      { key: "missed", label: "Missed", title: "Quizzes the group played without them", cell: (s) => `<td>${s.missed}</td>` },
+      { key: "total", label: "Points", cell: (s) => `<td class="${medal(s, "total")}">${s.total}</td>` },
+      { key: "avg", label: "Avg", cell: (s) => `<td>${fmt1(s.avg)}</td>` },
+      { key: "avgPct", label: "Avg %", cell: (s) => `<td class="${medal(s, "avgPct")}">${pct(s.avgPct)}</td>` },
+      { key: "vsGroup", label: "vs group", cell: (s) => `<td class="${s.vsGroup >= 0 ? "pos" : "neg"}">${signed(s.vsGroup)}</td>` },
+      { key: "wins", label: "Wins", title: "Including shared wins", cell: (s) => `<td class="${medal(s, "wins")}">${s.wins}</td>` },
+      { key: "outright", label: "Outright", cell: (s) => `<td>${s.outright}</td>` },
+      { key: "winRate", label: "Win rate", sort: (s) => s.wins / s.played, cell: (s) => `<td>${pct(s.wins / s.played)}</td>` },
+      { key: "podiums", label: "Top 3", cell: (s) => `<td>${s.podiums}</td>` },
+      { key: "avgPos", label: "Avg finish", asc: true, cell: (s) => `<td>${fmt1(s.avgPos)}</td>` },
+      { key: "best", label: "Best", cell: (s) => `<td>${s.best}</td>` },
+      { key: "worst", label: "Worst", cell: (s) => `<td>${s.worst}</td>` },
+    ];
+    sortableTable($("leagueTable"), cols, A.stats, "rank", "asc");
+  }
+
+  function renderForm(A) {
+    const W = CFG.FORM_WINDOW;
+    const last = A.played.slice(-W);
+    $("formLede").textContent = `Finishing position in each of the last ${W} quizzes the group played (#${last[0].n} to #${last[last.length - 1].n}), oldest on the left. The trend arrow compares the last ${W} of each quizzer's own quizzes with the ${W} before.`;
+    const cols = [
+      { key: "rank", label: "Pos", asc: true, cell: (s) => `<td>${s.rank}</td>` },
+      { key: "p", label: "Quizzer", cls: "name", asc: true, cell: (s) => nameCell(s.p) },
+      { key: "pips", label: `Last ${W}`, cls: "nosort", sort: (s) => s.recentVs, cell: (s) => `<td style="text-align:left">${last.map((q) => {
+          const v = q.s[s.i];
+          if (v == null) return `<span class="pip miss" title="#${q.n} ${esc(q.c)}: missed">–</span>`;
+          const pos = q.pos[s.i];
+          return `<span class="pip ${pos <= 3 ? "p" + pos : ""}" title="#${q.n} ${esc(q.c)}: ${v}/${q.q || 20}, finished ${pos}${["st", "nd", "rd"][pos - 1] || "th"}">${pos}</span>`;
+        }).join("")}</td>` },
+      { key: "recentAvg", label: `Avg (last ${W})`, cell: (s) => `<td>${fmt1(s.recentAvg)}</td>` },
+      { key: "recentVs", label: "vs group", cell: (s) => `<td class="${s.recentVs >= 0 ? "pos" : "neg"}">${signed(s.recentVs)}</td>` },
+      { key: "formDelta", label: "Trend", cell: (s) => {
+          const d = s.formDelta;
+          if (isNaN(d)) return "<td>–</td>";
+          const cls = d > 0.3 ? "trend-up" : d < -0.3 ? "trend-down" : "";
+          const arrow = d > 0.3 ? "▲" : d < -0.3 ? "▼" : "▬";
+          return `<td class="${cls}" title="Change in points vs group compared with the previous ${W}">${arrow} ${signed(d)}</td>`;
+        } },
+      { key: "bestWinStreak", label: "Best win run", cell: (s) => `<td>${s.bestWinStreak}</td>` },
+    ];
+    sortableTable($("formTable"), cols, A.stats, "recentVs");
+  }
+
+  let trendChart;
+  function renderTrends(A) {
+    const labels = A.played.map((q) => q.n);
+    const series = {
+      runavg: P.map((p, i) => { let t = 0, n = 0; return A.played.map((q) => { if (q.s[i] == null) return null; t += q.s[i]; n++; return +(t / n).toFixed(2); }); }),
+      rolling: P.map((p, i) => { const d = []; return A.played.map((q) => { if (q.s[i] == null) return null; d.push(q.s[i] - q.groupAvg); const w = d.slice(-CFG.FORM_WINDOW); return +avg(w).toFixed(2); }); }),
+      cum: P.map((p, i) => { let t = 0; return A.played.map((q) => (t += q.s[i] || 0)); }),
+    };
+    const ledes = {
+      runavg: "Each quizzer's average score to date after every quiz. A dip that hits everyone at once usually means the questions got harder.",
+      rolling: `Average points above or below the group over each quizzer's last ${CFG.FORM_WINDOW} quizzes. This strips out the difficulty change, so it's the fairest view of form.`,
+      cum: "Total points banked. Missed quizzes add nothing, so this rewards turning up as much as knowing things.",
+    };
+    const yTitle = { runavg: "Average score", rolling: "Points vs group", cum: "Total points" };
+    const ds = (m) => P.map((p, i) => ({
+      label: p, data: series[m][i], borderColor: COL[p], backgroundColor: COL[p],
+      borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: "#161a24",
+      spanGaps: true, tension: 0.25,
+    }));
+    const crosshair = {
+      id: "crosshair",
+      afterDatasetsDraw(chart) {
+        const a = chart.tooltip?.getActiveElements?.();
+        if (!a || !a.length) return;
+        const x = a[0].element.x, { top, bottom } = chart.chartArea, ctx = chart.ctx;
+        ctx.save(); ctx.strokeStyle = "rgba(239,230,210,.35)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.restore();
+      },
+    };
+    const draw = (m) => {
+      $("trendLede").textContent = ledes[m];
+      const zero = m === "rolling";
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart($("trendChart"), {
+        type: "line",
+        data: { labels, datasets: ds(m) },
+        plugins: [crosshair],
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            x: { title: { display: true, text: "Quiz #" }, grid: { display: false }, ticks: { maxTicksLimit: 18 } },
+            y: { title: { display: true, text: yTitle[m] }, grid: { color: (c) => (zero && c.tick.value === 0 ? "rgba(239,230,210,.45)" : "rgba(44,51,68,.6)") } },
+          },
+          plugins: {
+            legend: { position: "top", align: "end" },
+            tooltip: {
+              itemSort: (a, b) => b.parsed.y - a.parsed.y,
+              callbacks: {
+                title: (it) => { const q = A.played[it[0].dataIndex]; return `#${q.n} ${q.c} (${q.d})`; },
+                label: (c) => ` ${c.dataset.label}: ${m === "rolling" ? signed(c.parsed.y) : m === "cum" ? c.parsed.y : c.parsed.y.toFixed(1)}`,
+              },
+            },
+          },
+        },
+      });
+    };
+    document.querySelectorAll("#trendSeg button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#trendSeg button").forEach((x) => x.classList.toggle("on", x === b));
+      draw(b.dataset.m);
+    }));
+    draw("runavg");
+
+    const diffs = ["Easy", "Medium", "Difficult"].filter((d) => A.played.some((q) => q.d === d));
+    const diffCol = { Easy: "#c9a227", Medium: "#d0702a", Difficult: "#a83224" };
+    new Chart($("diffChart"), {
+      type: "bar",
+      data: { labels: P, datasets: diffs.map((d) => ({ label: d, data: A.stats.map((s) => +(s.byDiff[d] * 100).toFixed(1)), backgroundColor: diffCol[d], borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", borderColor: "#161a24", borderWidth: { left: 1, right: 1 }, maxBarThickness: 28 })) },
+      options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + "%" }, grid: { color: "rgba(44,51,68,.6)" } } },
+        plugins: { legend: { position: "top", align: "end" }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.parsed.y}%` } } } },
+    });
+    const byWins = [...A.stats].sort((a, b) => b.wins - a.wins);
+    new Chart($("winsChart"), {
+      type: "bar",
+      data: { labels: byWins.map((s) => s.p), datasets: [
+        { label: "Outright", data: byWins.map((s) => s.outright), backgroundColor: "#c9a227", borderColor: "#161a24", borderWidth: { right: 2 }, maxBarThickness: 22 },
+        { label: "Shared", data: byWins.map((s) => s.wins - s.outright), backgroundColor: "#7d6a2a", borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: false, maxBarThickness: 22 },
+      ] },
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
+        scales: { x: { stacked: true, grid: { color: "rgba(44,51,68,.6)" } }, y: { stacked: true, grid: { display: false } } },
+        plugins: { legend: { position: "top", align: "end" }, tooltip: { mode: "index", intersect: false } } },
+    });
+  }
+
+  // diverging scale: blue (good) <-> grey <-> red (poor), on the dark surface
+  function diverge(v, lim) {
+    if (v == null || isNaN(v)) return "transparent";
+    const t = Math.max(-1, Math.min(1, v / lim));
+    const a = Math.abs(t) * 0.75;
+    return t >= 0 ? `rgba(51,140,237,${a})` : `rgba(235,98,99,${a})`;
+  }
+
+  function renderH2H(A) {
+    const head = `<thead><tr><th class="name nosort">Beat &rarr;</th>${P.map((p) => `<th class="nosort">${esc(p)}</th>`).join("")}<th class="nosort">Overall</th></tr></thead>`;
+    const body = P.map((p, i) => {
+      let tw = 0, tn = 0;
+      const cells = P.map((o, j) => {
+        if (i === j) return `<td class="self">—</td>`;
+        const both = A.played.filter((q) => q.s[i] != null && q.s[j] != null);
+        const w = both.reduce((a, q) => a + (q.s[i] > q.s[j] ? 1 : q.s[i] === q.s[j] ? 0.5 : 0), 0);
+        tw += w; tn += both.length;
+        const r = both.length ? w / both.length : NaN;
+        return `<td style="background:${diverge(r - 0.5, 0.4)}" title="${p} beat ${o} in ${w} of ${both.length} quizzes">${isNaN(r) ? "–" : Math.round(r * 100) + "%"}</td>`;
+      }).join("");
+      return `<tr>${nameCell(p)}${cells}<td><b>${Math.round((tw / tn) * 100)}%</b></td></tr>`;
+    }).join("");
+    $("h2hTable").innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  function renderSubjects(A) {
+    const topics = {};
+    A.played.forEach((q) => { const t = topicOf(q.c); (topics[t] = topics[t] || []).push(q); });
+    const rows = Object.entries(topics).map(([t, qs]) => {
+      const groupPct = avg(qs.map((q) => q.groupAvg / (q.q || 20)));
+      const per = P.map((p, i) => { const m = qs.filter((q) => q.s[i] != null); return m.length ? avg(m.map((q) => q.s[i] - q.groupAvg)) : null; });
+      return { t, n: qs.length, groupPct, per };
+    }).sort((a, b) => b.groupPct - a.groupPct);
+
+    $("specialists").innerHTML = P.map((p, i) => {
+      const cand = rows.filter((r) => r.per[i] != null && r.t !== "Pot luck");
+      const best = [...cand].sort((a, b) => b.per[i] - a.per[i]).slice(0, 2);
+      const worst = [...cand].sort((a, b) => a.per[i] - b.per[i])[0];
+      const pot = rows.find((r) => r.t === "Pot luck");
+      return `<div class="spec" style="border-left-color:${COL[p]}">
+        <h4>${esc(p)}</h4>
+        <p>Specialist subject: <b>${esc(best[0].t)}</b> (${signed(best[0].per[i])})</p>
+        <p>Also strong: <b>${esc(best[1].t)}</b> (${signed(best[1].per[i])})</p>
+        <p>Pass: <b>${esc(worst.t)}</b> (${signed(worst.per[i])})</p>
+        ${pot ? `<p>Pot luck: <b>${signed(pot.per[i])}</b> vs group</p>` : ""}
+      </div>`;
+    }).join("");
+
+    const head = `<thead><tr><th class="name nosort">Topic</th><th class="nosort">Quizzes</th><th class="nosort">Group avg</th>${P.map((p) => `<th class="nosort">${esc(p)}</th>`).join("")}</tr></thead>`;
+    const body = rows.map((r) => {
+      const best = Math.max(...r.per.filter((v) => v != null));
+      return `<tr><td class="name">${esc(r.t)}</td><td>${r.n}</td><td>${pct(r.groupPct)}</td>${r.per.map((v) => `<td style="background:${diverge(v, 5)}${v === best ? ";font-weight:700" : ""}">${signed(v)}</td>`).join("")}</tr>`;
+    }).join("");
+    $("topicTable").innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  function renderRecords(A) {
+    const { played, stats } = A;
+    const ind = []; played.forEach((q) => q.s.forEach((v, i) => v != null && ind.push({ v, p: P[i], q })));
+    const hi = Math.max(...ind.map((x) => x.v));
+    const hiList = ind.filter((x) => x.v === hi);
+    const byMargin = played.filter((q) => q.winners.length === 1).sort((a, b) => b.margin - a.margin)[0];
+    const hardest = [...played].filter((q) => q.present >= 5).sort((a, b) => a.groupAvg - b.groupAvg)[0];
+    const easiest = [...played].filter((q) => q.present >= 5).sort((a, b) => b.groupAvg - a.groupAvg)[0];
+    const crowded = [...played].sort((a, b) => b.winners.length - a.winners.length)[0];
+    const iron = [...stats].sort((a, b) => a.missed - b.missed);
+    const ironList = iron.filter((s) => s.missed === iron[0].missed).map((s) => s.p);
+    const mostMissed = [...stats].sort((a, b) => b.missed - a.missed)[0];
+    const streak = [...stats].sort((a, b) => b.bestWinStreak - a.bestWinStreak)[0];
+    const bestVs = [...stats].sort((a, b) => b.vsGroup - a.vsGroup)[0];
+    const outsider = played.filter((q) => q.winners.length === 1).map((q) => ({ q, w: q.winners[0], s: stats.find((s) => s.p === q.winners[0]) }))
+      .sort((a, b) => b.s.rank - a.s.rank)[0];
+    const zeros = ind.filter((x) => x.v === 0);
+    const rec = [
+      { label: "Highest score", value: `${hi} / 20`, detail: hiList.map((x) => `${x.p} (#${x.q.n} ${x.q.c})`).join(", ") },
+      { label: "Biggest winning margin", value: `${byMargin.winners[0]} by ${byMargin.margin}`, detail: `#${byMargin.n} ${byMargin.c}: ${byMargin.top} points` },
+      { label: "Hardest quiz", value: `#${hardest.n} ${hardest.c}`, detail: `Group averaged ${fmt1(hardest.groupAvg)} (${hardest.d})` },
+      { label: "Easiest quiz", value: `#${easiest.n} ${easiest.c}`, detail: `Group averaged ${fmt1(easiest.groupAvg)} (${easiest.d})` },
+      { label: "Most crowded podium", value: `${crowded.winners.length}-way tie`, detail: `#${crowded.n} ${crowded.c}: ${crowded.winners.join(", ")} on ${crowded.top}` },
+      { label: "Longest winning run", value: `${streak.p}, ${streak.bestWinStreak} in a row`, detail: "Consecutive quizzes topped (shared wins count)" },
+      { label: "Best against the field", value: `${bestVs.p}, ${signed(bestVs.vsGroup)}`, detail: "Average points above the group, per quiz" },
+      { label: "Ever present", value: ironList.join(" & "), detail: iron[0].missed === 0 ? "Haven't missed a single quiz" : `Fewest missed: ${iron[0].missed}` },
+      { label: "Most missed", value: `${mostMissed.p}, ${mostMissed.missed}`, detail: `Quizzes the group played without ${mostMissed.p}` },
+      { label: "Biggest upset", value: `${outsider.w} at #${outsider.q.n}`, detail: `${outsider.q.c}: an outright win from ${outsider.s.rank}${["st","nd","rd"][outsider.s.rank-1]||"th"} in the table` },
+      { label: "Blanks", value: `${zeros.length} zero${zeros.length === 1 ? "" : "s"}`, detail: zeros.map((x) => `${x.p} (#${x.q.n})`).join(", ") || "None yet" },
+    ];
+    $("recordsGrid").innerHTML = rec.map((r) => `<div class="record"><div class="label">${r.label}</div><div class="value">${esc(r.value)}</div><div class="detail">${esc(r.detail)}</div></div>`).join("");
+  }
+
+  function renderArchive(A) {
+    const playedMap = new Map(A.played.map((q) => [q.n, q]));
+    const draw = () => {
+      const fd = $("fDiff").value, ft = $("fText").value.trim().toLowerCase();
+      const rows = [...A.played].reverse().filter((q) => {
+        const pq = playedMap.get(q.n);
+        if (fd && q.d !== fd) return false;
+        if (ft && !(q.c.toLowerCase().includes(ft) || (pq && pq.winners.join(" ").toLowerCase().includes(ft)))) return false;
+        return true;
+      });
+      const head = `<thead><tr><th class="nosort">#</th><th class="nosort name">Topic</th><th class="nosort">Level</th>${P.map((p) => `<th class="nosort"><span class="dot" style="background:${COL[p]}"></span>${esc(p)}</th>`).join("")}<th class="nosort">Group avg</th><th class="nosort name">Winner</th></tr></thead>`;
+      const body = rows.map((q) => {
+        const pq = playedMap.get(q.n);
+        return `<tr><td>${q.n}</td><td class="name" title="${esc(q.note)}">${esc(q.c)}${q.note ? " *" : ""}</td><td><span class="badge ${q.d}">${q.d}</span></td>${pq.s.map((v) => v == null ? `<td class="missed" title="Missed">—</td>` : `<td class="${v === pq.top ? "winner" : ""}">${v}</td>`).join("")}<td>${fmt1(pq.groupAvg)}</td><td class="name">${esc(pq.winners.join(" & "))}</td></tr>`;
+      }).join("");
+      $("archiveTable").innerHTML = head + `<tbody>${body}</tbody>`;
+      $("archiveCount").textContent = `${rows.length} quiz${rows.length === 1 ? "" : "zes"}`;
+    };
+    ["fDiff", "fText"].forEach((id) => $(id).addEventListener("input", draw));
+    draw();
+  }
+
+  Promise.all([load(), document.fonts ? document.fonts.ready : Promise.resolve()]).then(([{ quizzes, source, asOf }]) => {
+    const A = analyse(quizzes);
+    $("dataStatus").innerHTML = source === "live" ? "<b>Live</b> from the Google Sheet" : `Snapshot from <b>${new Date(asOf).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</b>`;
+    $("footNote").textContent = `${A.played.length} quizzes played. ${source === "live" ? "Reading live from the sheet." : "Showing the saved snapshot."}`;
+    renderOverview(A); renderPanel(A); renderLeague(A); renderForm(A);
+    renderTrends(A); renderH2H(A); renderSubjects(A); renderRecords(A); renderArchive(A);
+  });
+})();
+
+</script>
+</body>
+</html>
