@@ -30,6 +30,7 @@
   --num: "Oswald", "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body {
   margin: 0; background: var(--ink); color: var(--text);
@@ -201,6 +202,31 @@ footer { max-width: 1200px; margin: 0 auto; padding: 24px; color: var(--text-3);
 .latest .who { color: var(--text-2); }
 .latest .who b { color: #f3dc8f; }
 
+.tabs a.nav-add { color: #1a1408; background: linear-gradient(180deg, #e9cf7a, #c9a227); font-weight: 700; margin-left: 6px; }
+.tabs a.nav-add:hover { color: #1a1408; filter: brightness(1.08); }
+.entry { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 6px; padding: 18px 20px 20px; max-width: 900px; }
+.entry-off { background: var(--surface); border: 1px dashed var(--line); border-radius: 6px; padding: 16px 18px; color: var(--text-2); }
+.entry-grid { display: grid; grid-template-columns: 110px 110px 1fr 150px 100px; gap: 12px; margin: 8px 0; }
+.entry label, .scores-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-2); letter-spacing: .04em; }
+.entry input, .entry select { background: #0f121a; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font: 16px var(--body); width: 100%; }
+.entry input:focus, .entry select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.entry input[readonly] { color: var(--text-2); background: #151925; }
+.scores-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 6px 0 4px; }
+.scores-grid input { text-align: center; font-family: var(--num); font-size: 22px; color: var(--amber); }
+.scores-grid input:disabled { opacity: .45; }
+.scores-grid .done { font-size: 11px; color: var(--gold-soft); min-height: 14px; }
+.entry-actions { display: flex; gap: 14px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.btn { background: var(--brick); color: var(--text); border: 1px solid #a1412f; border-radius: 4px; padding: 10px 22px; font: 600 16px var(--body); cursor: pointer; }
+.btn:hover { background: #8e3324; }
+.btn:disabled { opacity: .6; cursor: wait; }
+#eStatus.ok { color: #8fd19e; } #eStatus.err { color: #f08a7e; }
+#recentBox { margin-top: 22px; max-width: 900px; }
+@media (max-width: 900px) {
+  .entry-grid { grid-template-columns: 1fr 1fr; }
+  .entry-grid .wide { grid-column: 1 / -1; }
+  .scores-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath d='M2 2h36v20c0 13-9 21-18 24C11 43 2 35 2 22z' fill='%237a2a1e' stroke='%23c9a227' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -250,6 +276,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 24px; color: var(--text-3);
     <a href="#subjects">Specialist Subjects</a>
     <a href="#records">Records</a>
     <a href="#archive">Archive</a>
+    <a href="#add" class="nav-add">Add Scores</a>
   </nav>
 </header>
 
@@ -333,6 +360,36 @@ footer { max-width: 1200px; margin: 0 auto; padding: 24px; color: var(--text-3);
   <div class="table-wrap archive"><table class="data" id="archiveTable"></table></div>
 </section>
 
+<section id="add" class="section">
+  <h2 class="section-title"><span>X.</span> Add Scores</h2>
+  <p class="lede">For the quiz master after each round, or for anyone adding their own score. Scores go straight into the sheet; the stats above catch up within about five minutes. Existing scores are never overwritten.</p>
+  <div class="entry-off" id="entryOff" hidden>Score entry isn't switched on yet. Paste the Apps Script web app address into <code>FORM_URL</code> in the settings near the bottom of this file.</div>
+  <form class="entry" id="entryForm" autocomplete="off" hidden>
+    <div class="seg" role="tablist" id="modeSeg">
+      <button type="button" data-mode="master" class="on" role="tab">Quiz master: everyone</button>
+      <button type="button" data-mode="self" role="tab">Just my score</button>
+    </div>
+    <div class="entry-grid">
+      <label>PIN<input id="ePin" type="password" inputmode="numeric" required></label>
+      <label>Quiz #<input id="eQuiz" type="number" min="1" step="1" required></label>
+      <label class="wide">Category<input id="eCat" type="text" maxlength="80" placeholder="e.g. Pot luck"></label>
+      <label>Difficulty<select id="eDiff"><option value="">Choose&hellip;</option><option>Easy</option><option>Medium</option><option>Difficult</option></select></label>
+      <label>Out of<input id="eOut" type="number" min="1" max="100" step="1" placeholder="20"></label>
+    </div>
+    <p class="small" id="eQuizInfo"></p>
+    <div id="masterBox" class="scores-grid"></div>
+    <div id="selfBox" class="entry-grid" hidden>
+      <label>Your name<select id="eSelfName"></select></label>
+      <label>Your score<input id="eSelfScore" type="number" min="0" max="100" step="1"></label>
+    </div>
+    <div class="entry-actions">
+      <button type="submit" class="btn" id="eSubmit">Save scores</button>
+      <span id="eStatus" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+  <div id="recentBox"></div>
+</section>
+
 </main>
 
 <footer>
@@ -350,6 +407,8 @@ footer { max-width: 1200px; margin: 0 auto; padding: 24px; color: var(--text-3);
    Leave it empty to use the saved snapshot at the bottom of this file. */
 window.QUIZ_CONFIG = {
   LIVE_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSshIcBujX3A3zNS7ubbnAnfagYznr2q6cvcVPjl4ZhLDD4Dy_zJSvQzlassuU5VW6FGSIUBUqE94Ml/pub?gid=0&single=true&output=csv",
+  // FORM_URL: the Apps Script web app address (ends in /exec) that saves scores.
+  FORM_URL: "",
   FORM_WINDOW: 10,
   PLAYERS: ["Mike", "Jen", "Hannah", "Sophie", "Charlotte", "Tom", "Matt"],
   COLOURS: { Mike: "#338ced", Jen: "#e76624", Hannah: "#00a888", Sophie: "#d28e05", Charlotte: "#e24d8b", Tom: "#0aac23", Matt: "#9887ef" }
@@ -769,12 +828,113 @@ window.QUIZ_SNAPSHOT = {"asOf":"2026-12-12","quizzes":[{"n":1,"d":"Easy","c":"Ar
     draw();
   }
 
+
+  /* ---------------- Score entry ---------------- */
+  function setupEntry(A) {
+    const url = CFG.FORM_URL;
+    if (!url) { $("entryOff").hidden = false; return; }
+    $("entryForm").hidden = false;
+    let mode = "master", known = {};
+    const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+    if (store.get("lcq_pin")) $("ePin").value = store.get("lcq_pin");
+    if (store.get("lcq_me")) setTimeout(() => { $("eSelfName").value = store.get("lcq_me"); }, 0);
+
+    $("masterBox").innerHTML = P.map((p) => `<label><span><span class="dot" style="background:${COL[p]}"></span>${esc(p)}</span><input type="number" min="0" max="100" step="1" data-p="${esc(p)}" placeholder="–"><span class="done" data-done="${esc(p)}"></span></label>`).join("");
+    $("eSelfName").innerHTML = `<option value="">Choose&hellip;</option>` + P.map((p) => `<option>${esc(p)}</option>`).join("");
+
+    // what we already know about each quiz: from the loaded results, then refreshed from the sheet
+    A.all.forEach((q) => { known[q.n] = { c: q.c, d: q.d, q: q.q, s: Object.fromEntries((q.s || []).map((v, i) => [P[i], v]).filter(([, v]) => v != null)) }; });
+
+    document.querySelectorAll("#modeSeg button").forEach((b) => b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      document.querySelectorAll("#modeSeg button").forEach((x) => x.classList.toggle("on", x === b));
+      $("masterBox").hidden = mode !== "master";
+      $("selfBox").hidden = mode !== "self";
+      status("");
+    }));
+
+    const status = (msg, cls = "") => { const s = $("eStatus"); s.textContent = msg; s.className = cls; };
+
+    function showQuiz() {
+      const n = Number($("eQuiz").value);
+      const k = known[n];
+      ["eCat", "eDiff", "eOut"].forEach((id) => { $(id).readOnly = false; $(id).disabled = false; });
+      document.querySelectorAll("#masterBox input").forEach((i) => { i.disabled = false; });
+      document.querySelectorAll("#masterBox .done").forEach((d) => { d.textContent = ""; });
+      if (!n) { $("eQuizInfo").textContent = ""; return; }
+      if (k) {
+        $("eCat").value = k.c || ""; $("eDiff").value = k.d || ""; $("eOut").value = k.q && k.q !== 20 ? k.q : "";
+        if (k.c) $("eCat").readOnly = true;
+        if (k.d) $("eDiff").disabled = true;
+        const have = Object.keys(k.s || {});
+        have.forEach((p) => {
+          const inp = document.querySelector(`#masterBox input[data-p="${p}"]`);
+          if (inp) { inp.disabled = true; inp.value = ""; }
+          const d = document.querySelector(`#masterBox [data-done="${p}"]`);
+          if (d) d.textContent = `saved: ${k.s[p]}`;
+        });
+        $("eQuizInfo").textContent = have.length ? `Quiz ${n} is in the sheet. Already saved: ${have.join(", ")}.` : `Quiz ${n} is in the sheet with no scores yet.`;
+      } else {
+        $("eCat").value = ""; $("eDiff").value = ""; $("eOut").value = "";
+        $("eQuizInfo").textContent = `Quiz ${n} is new. Add its category and difficulty.`;
+      }
+    }
+    $("eQuiz").addEventListener("input", showQuiz);
+
+    async function refresh(setNext) {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error);
+        (j.recent || []).forEach((q) => { known[q.n] = { c: q.c, d: q.d, q: q.q, s: q.s || {} }; });
+        if (setNext && !$("eQuiz").value) { $("eQuiz").value = j.next; }
+        showQuiz();
+        $("recentBox").innerHTML = `<h3>Latest in the sheet</h3><div class="table-wrap"><table class="data"><thead><tr><th class="nosort">#</th><th class="nosort name">Topic</th><th class="nosort">Level</th>${P.map((p) => `<th class="nosort">${esc(p)}</th>`).join("")}</tr></thead><tbody>${(j.recent || []).map((q) => `<tr><td>${esc(q.n)}</td><td class="name">${esc(q.c)}</td><td>${q.d ? `<span class="badge ${esc(q.d)}">${esc(q.d)}</span>` : ""}</td>${P.map((p) => q.s && q.s[p] !== undefined ? `<td>${esc(q.s[p])}</td>` : `<td class="missed">·</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small">Straight from the sheet, so it includes scores the stats above haven't picked up yet.</p>`;
+      } catch (e) {
+        console.warn("Score entry lookup failed", e);
+      }
+    }
+    refresh(true);
+
+    $("entryForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const body = { pin: $("ePin").value.trim(), quiz: Number($("eQuiz").value), category: $("eCat").value.trim(), difficulty: $("eDiff").value, outOf: $("eOut").value ? Number($("eOut").value) : "", mode };
+      if (mode === "master") {
+        body.scores = {};
+        document.querySelectorAll("#masterBox input").forEach((i) => { if (!i.disabled && i.value !== "") body.scores[i.dataset.p] = Number(i.value); });
+        if (!Object.keys(body.scores).length) return status("Enter at least one score.", "err");
+      } else {
+        body.player = $("eSelfName").value; body.score = $("eSelfScore").value === "" ? "" : Number($("eSelfScore").value);
+        if (!body.player) return status("Pick your name.", "err");
+        if (body.score === "") return status("Enter your score.", "err");
+        store.set("lcq_me", body.player);
+      }
+      if (!known[body.quiz] && (!body.category || !body.difficulty)) return status("New quiz: add its category and difficulty.", "err");
+      $("eSubmit").disabled = true; status("Saving…");
+      try {
+        const r = await fetch(url, { method: "POST", body: JSON.stringify(body) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error);
+        store.set("lcq_pin", body.pin);
+        status(j.message, j.clashes ? "err" : "ok");
+        document.querySelectorAll("#masterBox input").forEach((i) => { i.value = ""; });
+        $("eSelfScore").value = "";
+        await refresh(false);
+      } catch (e) {
+        status(e.message || "Couldn't save. Check your connection and try again.", "err");
+      } finally {
+        $("eSubmit").disabled = false;
+      }
+    });
+  }
+
   Promise.all([load(), document.fonts ? document.fonts.ready : Promise.resolve()]).then(([{ quizzes, source, asOf }]) => {
     const A = analyse(quizzes);
     $("dataStatus").innerHTML = source === "live" ? "<b>Live</b> from the Google Sheet" : `Snapshot from <b>${new Date(asOf).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</b>`;
     $("footNote").textContent = `${A.played.length} quizzes played. ${source === "live" ? "Reading live from the sheet." : "Showing the saved snapshot."}`;
     renderOverview(A); renderPanel(A); renderLeague(A); renderForm(A);
-    renderTrends(A); renderH2H(A); renderSubjects(A); renderRecords(A); renderArchive(A);
+    renderTrends(A); renderH2H(A); renderSubjects(A); renderRecords(A); renderArchive(A); setupEntry(A);
   });
 })();
 
